@@ -31,15 +31,17 @@
 		<java.version>21</java.version>
 	</properties>
 	<dependencies>
+		<!-- 웹/서버: Spring MVC (컨트롤러, GetMapping 등..)-->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-webmvc</artifactId>
 		</dependency>
-
+		<!-- 웹/서버: embeded tomcat (앱 안에 Tomcat을 내장시키는 starter) -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-tomcat</artifactId>
-			<scope>provided</scope>
+			<scope>provided</scope> 
+			<!-- provided: 컴파일할때만 사용하고 외부 톰캣에 배포용 war 생성 시 war파일 안에는 tomcat을 넣지 말아라 -->
 		</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
@@ -55,6 +57,7 @@
 		</dependency>
 
 		<!-- JSP & JSTL (Jakarta EE) -->
+		<!-- 웹/서버: Setvlet API (서블릿 필터 등의 표준 인터페이스)-->
 		<dependency>
 			<groupId>jakarta.servlet</groupId>
 			<artifactId>jakarta.servlet-api</artifactId>
@@ -63,11 +66,13 @@
 		</dependency>
 
 		<!-- JSTL 사용 시 -->
+		<!-- JSTL API: <c:if> 같은 태그의 규격(인터페이스) 아래와 세트 -->
 		<dependency>
 			<groupId>jakarta.servlet.jsp.jstl</groupId>
 			<artifactId>jakarta.servlet.jsp.jstl-api</artifactId>
 			<version>3.0.2</version>
-		</dependency>		
+		</dependency>
+		<!-- JSTL 구현체: 위 API를 실제로 동작시키는 구현체 위와 세트! -->
 		<dependency>
 			<groupId>org.glassfish.web</groupId>
 			<artifactId>jakarta.servlet.jsp.jstl</artifactId>
@@ -78,11 +83,12 @@
 			<artifactId>spring-boot-devtools</artifactId>
 			<scope>runtime</scope>
 		</dependency>
-
-		<!-- JSP 컴파일용 (내장 실행 시 클래스패스에 포함되도록 scope 생략 권장) -->
+		<!-- JSTP 컴파일: JSP 컴파일 엔진(JSP를 서블릿으로 변환 컴파일)-->
+		<!-- 외부 tomcat에는 jasper가 내장되어있지만 임베디드 tomcat에는 없어서 JSP를 사용하려면 추가해야함 -->
 		<dependency>
 			<groupId>org.apache.tomcat.embed</groupId>
 			<artifactId>tomcat-embed-jasper</artifactId>
+			<!-- <scope>provided</scope> 배포파일 만들때는 살리기-->
 		</dependency>
 		
 		<!-- Spring Data JPA -->
