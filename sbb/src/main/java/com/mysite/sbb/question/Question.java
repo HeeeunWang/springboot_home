@@ -1,7 +1,9 @@
-package com.mysite.sbb;
+package com.mysite.sbb.question;
 
 import java.time.LocalDateTime;
 import java.util.List;
+
+import com.mysite.sbb.answer.Answer;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -26,7 +28,9 @@ public class Question {
     @Column(length = 200)
     private String subject;
 
-    @Column(columnDefinition = "CLOB")
+    // @Column(columnDefinition = "CLOB")
+    // private String content;
+    @Column(length = 500)
     private String content;
 
     private LocalDateTime createDate;

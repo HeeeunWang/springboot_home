@@ -1,6 +1,8 @@
-package com.mysite.sbb;
+package com.mysite.sbb.answer;
 
 import java.time.LocalDateTime;
+
+import com.mysite.sbb.question.Question;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -20,7 +22,9 @@ public class Answer {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @Column(columnDefinition = "CLOB")
+    // @Column(columnDefinition = "CLOB")
+    // private String content;
+    @Column(length = 500)
     private String content;
 
     private LocalDateTime createDate;
