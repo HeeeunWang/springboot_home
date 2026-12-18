@@ -1,7 +1,9 @@
 package com.mysite.sbb.question;
 
 import java.util.List;
+import java.util.Optional;
 
+import com.mysite.sbb.DataNotFoundException;
 import org.springframework.stereotype.Service;
 
 import lombok.RequiredArgsConstructor;
@@ -13,5 +15,14 @@ public class QuestionService {
 
     public List<Question> getList(){
         return questionRepository.findAll();
+    }
+
+    public Question getQuestion(Integer id){
+        Optional<Question> q = this.questionRepository.findById(id);
+        if (q.isPresent()){
+            return q.get();
+        }else{
+            throw new DataNotFoundException("question not found");
+        }
     }
 }
