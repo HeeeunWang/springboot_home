@@ -1,0 +1,37 @@
+package com.mysite.springweb.review;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import com.mysite.springweb.product.Product;
+import com.mysite.springweb.product.ProductService;
+
+import lombok.RequiredArgsConstructor;
+
+@RequestMapping("/review")
+@RequiredArgsConstructor
+@Controller
+public class ReviewController {
+    private final ProductService productService;
+    private final ReviewService reviewService;
+
+    @PostMapping("/create/{id}")
+    public String create(Model model, @RequestParam("content") String content, @PathVariable("id") Integer id) {
+        Product product = this.productService.getProduct(id);
+        reviewService.create(product, content);
+        return String.format("redirect:/product/detail/%s", id);
+    }
+
+    @PostMapping("/delete/{id}")
+    public String delete(Model model, @PathVariable("id") Integer id) {
+        Review review = this.reviewService.getReview(id);
+        Product product = review.getProduct();
+        reviewService.delete(id);
+        return String.format("redirect:/product/detail/%s", product.getId());
+    }
+    
+}

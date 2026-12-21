@@ -1,0 +1,23 @@
+form label{
+    width: 80px;
+}
+.review-list li,
+.review-list input{
+    display: inline-block;
+}
+.product-save input,
+.product-save select{
+    height: 30px;
+    width: 200px;
+}
+form textarea{
+    width: 600px;
+    display: block;
+}
+table th{
+    padding: 5px 10px 5px 5px;
+}
+ul li{
+    width: 550px;
+    display: inline-block;
+}
