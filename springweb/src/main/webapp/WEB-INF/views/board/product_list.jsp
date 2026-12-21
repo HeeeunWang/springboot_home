@@ -10,7 +10,7 @@
     <input type="text" name="searchProduct" placeholder="검색하실 제품명을 입력하세요." value="${searchProduct}">
     <button type="submit">검색</button>
 </form>
-<table>
+<table class="table table-coloring table-striped table-hover">
     <thead>
         <tr>
             <th>등록 번호</th>
