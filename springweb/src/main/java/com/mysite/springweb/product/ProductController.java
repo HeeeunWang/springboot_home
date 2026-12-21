@@ -1,5 +1,7 @@
 package com.mysite.springweb.product;
 
+import java.util.Optional;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -9,7 +11,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.RequestBody;
 
 
 
@@ -47,4 +48,23 @@ public class ProductController {
         model.addAttribute("product", this.productService.getProduct(id));
         return "product_detail";
     }
+
+    @GetMapping("/update/{id}")
+    public String updateGet(Model model, @PathVariable("id") Integer id) {
+        model.addAttribute("product", this.productService.getProduct(id));
+        return "product_form";
+    }
+    
+    @PostMapping("/update/{id}")
+    public String updatePost(Model model, 
+        @PathVariable("id") Integer id,
+        @RequestParam("productName") String productName,
+        @RequestParam("category") String category,
+        @RequestParam("price") Integer price,
+        @RequestParam("stock") Integer stock
+    ) {
+        this.productService.update(id, productName, category, price, stock);
+        return String.format("redirect:/product/detail/%s", id);
+    }
+    
 }

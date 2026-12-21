@@ -26,6 +26,21 @@ public class ProductService {
         this.productRepository.save(product);
     }
 
+    public void update(Integer id, String productName, String category, Integer price, Integer stock){
+        Optional<Product> op = this.productRepository.findById(id);
+        if(op.isPresent()){
+            Product product = op.get();
+            product.setProductName(productName);
+            product.setCategory(category);
+            product.setPrice(price);
+            product.setStock(stock);
+            product.setModifyDate(LocalDateTime.now());
+        this.productRepository.save(product);
+        }else{
+            throw new DataNotFoundException("Product not found");
+        }
+    }
+
     public List<Product> getList(String searchProduct){
         if(searchProduct==null || searchProduct==""){
             return this.productRepository.findAll();

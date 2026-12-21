@@ -15,6 +15,10 @@
     <tr><th>최신수정일</th><td>${product.modifyDate}</td></tr>
 </table>
 <p></p>
+<form action="${pageContext.request.contextPath}/product/update/${product.id}" method="get">
+    <input type="submit" value="수정">
+</form>
+<p></p>
 <h5><c:out value="${fn:length(product.reviewList)}"/> 개의 리뷰가 있습니다.</h5>
 <div>
     <ul class="review-list">
