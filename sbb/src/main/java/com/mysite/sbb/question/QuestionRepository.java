@@ -1,9 +1,11 @@
 package com.mysite.sbb.question;
 
+import java.util.List;
 import java.util.Optional;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
-import java.util.List;
 
 
 public interface QuestionRepository extends JpaRepository<Question, Integer>{
@@ -14,4 +16,6 @@ public interface QuestionRepository extends JpaRepository<Question, Integer>{
     Question findBySubjectAndContent(String subject, String content);
     // 문자열 포함 subject 검색
     List<Question> findBySubjectLike(String subject);
+    // Pageable 객체를 받아 반환
+    Page<Question> findAll(Pageable pageable);
 }

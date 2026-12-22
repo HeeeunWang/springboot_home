@@ -13,8 +13,10 @@ import org.springframework.boot.test.context.SpringBootTest;
 
 import com.mysite.sbb.answer.Answer;
 import com.mysite.sbb.answer.AnswerRepository;
+import com.mysite.sbb.answer.AnswerService;
 import com.mysite.sbb.question.Question;
 import com.mysite.sbb.question.QuestionRepository;
+import com.mysite.sbb.question.QuestionService;
 
 import jakarta.transaction.Transactional;
 
@@ -24,6 +26,10 @@ class SbbApplicationTests {
 	private QuestionRepository questionRepository;
 	@Autowired
 	private AnswerRepository answerRepository;
+	@Autowired
+	private QuestionService questionService;
+	@Autowired
+	private AnswerService answerService;
 
 	@Test
 	void testJpa() {
@@ -151,5 +157,14 @@ class SbbApplicationTests {
 
 		assertEquals(1, answerList.size());
 		
+	}
+
+	@Test
+	void testDataForPaging(){
+		for(int i=1; i<=300; i++){
+			String subject = String.format("테스트 데이터 입니다:[%03d]",i);
+			String content = "내용은 없음!";
+			this.questionService.create(subject, content);
+		}
 	}
 }
