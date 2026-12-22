@@ -13,6 +13,7 @@
         </style>
     </head>
     <body>
-        <header><c:out value="${param.headerTitle}"/></header>
-        <hr>
+        <div class="mx-3 my-3">
+            <header class="my-3 pd-2"><c:out value="${param.headerTitle}"/></header>
+            <hr>
     

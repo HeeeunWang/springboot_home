@@ -5,8 +5,8 @@
     <jsp:param name="title" value="SpringBoot Shop - Product List"/>
     <jsp:param name="headerTitle" value="제품 목록 페이지"/>
 </jsp:include>
-<h2>제품 목록</h2>
-<form action="${pageContext.request.contextPath}/product/list" method="get">
+<h2 class="my-3">제품 목록</h2>
+<form action="${pageContext.request.contextPath}/product/list" method="get" class="my-2">
     <input type="text" name="searchProduct" placeholder="검색하실 제품명을 입력하세요." value="${searchProduct}">
     <button type="submit">검색</button>
 </form>

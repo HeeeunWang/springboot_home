@@ -16,25 +16,34 @@
 </table>
 <p></p>
 <form action="${pageContext.request.contextPath}/product/update/${product.id}" method="get">
-    <input type="submit" value="수정">
+    <button type="submit" class="btn btn-gray">수정</button>
 </form>
 <p></p>
 <h5><c:out value="${fn:length(product.reviewList)}"/> 개의 리뷰가 있습니다.</h5>
 <div>
     <ul class="review-list">
         <c:forEach var="review" items="${product.reviewList}">
-            <li>${review.content}</li>
-            <form action="${pageContext.request.contextPath}/review/delete/${review.id}" method="post">
-                <input type="submit" value="삭제">
-            </form>
+            <div class="d-flex justify-content-between my-2">
+                <li>${review.content}</li>
+                <form action="${pageContext.request.contextPath}/review/delete/${review.id}" method="post">
+                    <button type="submit" class="btn btn-gray">삭제</button>
+                </form>
+            </div>            
         </c:forEach>
     </ul>
 </div>
 <p></p>
+<jsp:include page="/WEB-INF/views/layout/form_errors.jsp">
+    <jsp:param name="formName" value="reviewForm"/>
+</jsp:include>
 <form action="${pageContext.request.contextPath}/review/create/${product.id}" method="post">
-    <textarea name="content" id="content" rows="3"></textarea>
-    <input type="submit" value="답변 등록">
+    <textarea name="content" id="content" rows="3" class="my-2 w-100"></textarea>
+    <div class="d-flex justify-content-between">
+        <a href="${pageContext.request.contextPath}/product/list" class="btn btn-gray">제품 목록으로 돌아가기</a>
+        <button type="submit" class="btn btn-gray" >리뷰 등록</button>
+    </div>
+    
 </form>
 <p></p>
-<a href="${pageContext.request.contextPath}/product/list">제품 목록으로 돌아가기</a>
+
 <jsp:include page="/WEB-INF/views/layout/footer.jsp"></jsp:include>
