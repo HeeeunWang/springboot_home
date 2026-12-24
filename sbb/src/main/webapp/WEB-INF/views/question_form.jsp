@@ -8,7 +8,7 @@
 </jsp:include>
 
 <h5 class="my-3 border-bottom pd-2">질문 등록</h5>
-<form:form action="${pageContent.request.contextPath}/question/create" method="post" modelAttribute="questionForm">
+<form:form method="post" modelAttribute="questionForm"> 
     <jsp:include page="/WEB-INF/views/layout/form_errors.jsp">
         <jsp:param name="formName" value="questionForm"/>
     </jsp:include>
