@@ -3,6 +3,7 @@ package com.mysite.springweb.review;
 import java.time.LocalDateTime;
 
 import com.mysite.springweb.product.Product;
+import com.mysite.springweb.user.SiteUser;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -32,4 +33,7 @@ public class Review {
     // 리뷰를 올린 제품 참조
     @ManyToOne
     private Product product;
+
+    @ManyToOne
+    private SiteUser author;
 }

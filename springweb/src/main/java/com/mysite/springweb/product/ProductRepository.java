@@ -1,12 +1,17 @@
 package com.mysite.springweb.product;
 
-import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
 
 
 public interface ProductRepository extends JpaRepository<Product, Integer>{
     
     List<Product> findByProductNameLike(String productName);
 
-    List<Product> findByProductNameContaining(String productName);
+    Page<Product> findByProductNameContaining(Pageable pageable, String productName);
+
+    Page<Product> findAll(Pageable pageable);
 }

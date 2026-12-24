@@ -1,5 +1,5 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" isELIgnored="false" %>
-<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ include file="/WEB-INF/views/common/taglibs.jsp" %>
 <!-- 페이징 처리 시작 -->
 <c:set var="setPageRange" value="${empty param.setPageRange ? 5 : param.setPageRange}"/>
 <c:if test="${!paging.isEmpty()}">

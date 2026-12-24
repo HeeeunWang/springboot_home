@@ -1,6 +1,5 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" isELIgnored="false" %>
-<%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<%@ include file="/WEB-INF/views/common/taglibs.jsp" %>
 <!DOCTYPE html>
 <html lang="ko">
     <head>
@@ -13,6 +12,7 @@
         </style>
     </head>
     <body>
+        <%@ include file="/WEB-INF/views/layout/navbar.jsp" %>
         <div class="mx-3 my-3">
             <header class="my-3 pd-2"><c:out value="${param.headerTitle}"/></header>
             <hr>

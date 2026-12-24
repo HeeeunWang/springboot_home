@@ -1,14 +1,10 @@
-form label{
-    width: 80px;
-}
 .product-save input,
 .product-save select{
     height: 30px;
     width: 200px;
 }
-form textarea{
-    width: 600px;
-    display: block;
+.product-save label{
+    width: 100px;
 }
 table th{
     padding: 5px 10px 5px 5px;

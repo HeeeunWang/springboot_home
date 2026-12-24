@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import com.mysite.springweb.common.DataNotFoundException;
 import com.mysite.springweb.product.Product;
+import com.mysite.springweb.user.SiteUser;
 
 import lombok.RequiredArgsConstructor;
 
@@ -15,11 +16,12 @@ import lombok.RequiredArgsConstructor;
 public class ReviewService {
     private final ReviewRepository reviewRepository;
     
-    public void create(Product product, String content){
+    public void create(Product product, String content, SiteUser siteUser){
         Review review = new Review();
         review.setContent(content);
         review.setCreateDate(LocalDateTime.now());
         review.setProduct(product);
+        review.setAuthor(siteUser);
         this.reviewRepository.save(review);
     }
 

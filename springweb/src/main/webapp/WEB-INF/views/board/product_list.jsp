@@ -1,6 +1,5 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" isELIgnored="false" %>
-<%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<%@ include file="/WEB-INF/views/common/taglibs.jsp" %>
 <jsp:include page="/WEB-INF/views/layout/header.jsp">
     <jsp:param name="title" value="SpringBoot Shop - Product List"/>
     <jsp:param name="headerTitle" value="제품 목록 페이지"/>
@@ -12,22 +11,32 @@
 </form>
 <table class="table table-coloring table-striped table-hover">
     <thead>
-        <tr>
-            <th>등록 번호</th>
-            <th>제품명</th>
+        <tr class="text-center">
+            <th>번호</th>
+            <th class="w-50">제품명</th>
             <th>카테고리</th>
+            <th>등록일자</th>
         </tr>
     </thead>
     <tbody>
-        <c:forEach var="product" items="${productList}">
-            <tr>
-                <th>${product.id}</th>
-                <th><a href="${pageContext.request.contextPath}/product/detail/${product.id}">${product.productName}</a></th>
-                <th>${product.category}</th>
+        <c:forEach var="product" items="${paging.content}" varStatus="loop">
+            <tr class="text-center">
+                <td>${paging.totalElements - (paging.number * paging.size) - loop.index}</td>
+                <td>
+                    <a href="${pageContext.request.contextPath}/product/detail/${product.id}">${product.productName}</a>
+                    <c:if test="${fn:length(product.reviewList)>0}">
+                        <span class="text-danger small ms-2">${fn:length(product.reviewList)}</span>
+                    </c:if>
+                </td>
+                <td>${product.category}</td>
+                <td>${product.createDate}</td>
             </tr>
-        </c:forEach>        
+        </c:forEach>
     </tbody>
 </table>
+<jsp:include page="/WEB-INF/views/layout/pagination.jsp">
+    <jsp:param name="setPageRange" value="5"/>
+</jsp:include>
 <p></p>
 <a href="${pageContext.request.contextPath}/product/create">제품 등록하러 가기</a>
 <jsp:include page="/WEB-INF/views/layout/footer.jsp"></jsp:include>
