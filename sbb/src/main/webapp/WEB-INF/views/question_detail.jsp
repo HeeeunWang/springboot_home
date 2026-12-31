@@ -9,11 +9,20 @@
     <h5 class="border-bottom py-2">${question.subject}</h5>
     <div class="card my-3">
         <div class="card-body">
-            <div class="my-3 card-text" style="white-space: pre-line;">
-                <c:out value="${question.content}"/>
+            <%--
+            <!-- <div class="my-3 card-text" style="white-space: pre-line;">
+                <c:out value="${question.content}"/> 
+            </div> -->
+            --%>
+            <div class="my-3 card-text">
+                ${commonUtil.markdown(question.content)}
             </div>
             <div class="d-flex justify-content-between align-items-end">
                 <div>
+                    <a href="javascript:void(0);" class="recommend btn btn-gray" data-uri="${ctx}/question/vote/${question.id}">
+                        추천
+                        <span class="badge rounded-pill bg-success">${fn:length(question.voter)}</span>
+                    </a>
                     <c:if test="${pageContext.request.userPrincipal!=null and question.author!=null and pageContext.request.userPrincipal.name==question.author.username}">
                         <a href="${ctx}/question/modify/${question.id}" class="btn btn-gray">수정</a>
                     </c:if>
@@ -22,15 +31,15 @@
                     </c:if>
                 </div>
                 <div>
-                    <div class="badge text-dark p-2 text-start">
+                    <div class="badge text-dark p-2 text-end">
                         <div>
                             <c:if test="${question.author!=null}">
                                 <c:out value="${question.author.username}"/>
                             </c:if>
                         </div>
-                        <div>created at ${question.createDate}</div>
+                        <div>created at ${commonUtil.format(question.createDate)}</div>
                         <c:if test="${question.modifyDate!=null}">
-                            <div>modified at ${question.modifyDate}</div>
+                            <div>modified at ${commonUtil.format(question.modifyDate)}</div>
                         </c:if>
                     </div>
                 </div>
@@ -44,6 +53,7 @@
 </h6>
 <div>
     <c:forEach var="answer" items="${question.answerList}">
+        <a id="answer_${answer.id}"></a>
         <div class="card my-3">
             <div class="card-body">
                 <div class="my-3 card-text" style="white-space: pre-line;">
@@ -51,6 +61,10 @@
                 </div>
                 <div class="d-flex justify-content-between align-items-end">
                     <div>
+                        <a href="javascript:void(0);" class="recommend btn btn-gray" data-uri="${ctx}/answer/vote/${answer.id}">
+                            추천
+                            <span class="badge rounded-pill bg-success">${fn:length(answer.voter)}</span>
+                        </a>
                         <c:if test="${pageContext.request.userPrincipal!=null and answer.author!=null and pageContext.request.userPrincipal.name==answer.author.username}">
                             <a href="/answer/modify/${answer.id}" class="btn btn-gray">수정</a>
                         </c:if>
@@ -58,15 +72,15 @@
                             <a href="javascript:void(0)" data-uri="${ctx}/answer/delete/${answer.id}" class="delete btn btn-gray">삭제</a>
                         </c:if>
                     </div>
-                    <div class="badge text-dark p-2 text-start">
+                    <div class="badge text-dark p-2 text-end">
                         <div class="mb-2">
                             <c:if test="${answer.author!=null}">
                                 <c:out value="${answer.author.username}"/>
                             </c:if>
                         </div>
-                        <div>created at ${answer.createDate}</div>
+                        <div>created at ${commonUtil.format(answer.createDate)}</div>
                         <c:if test="${answer.modifyDate!=null}">
-                            <div>modified at ${answer.modifyDate}</div>
+                            <div>modified at ${commonUtil.format(answer.modifyDate)}</div>
                         </c:if>                        
                     </div>
                 </div>
@@ -102,5 +116,18 @@
             );
         }
     );
+    const recommend_elements=document.getElementsByClassName("recommend");
+    Array.from(recommend_elements).forEach(
+        function(element) {
+            element.addEventListener(
+                "click", 
+                function() {
+                    if(confirm("정말로 추천하시겠습니까?")){
+                        location.href = this.dataset.uri;
+                    }
+                }
+            );
+        }
+    )
 </script>
 <jsp:include page="/WEB-INF/views/layout/footer.jsp"></jsp:include>
